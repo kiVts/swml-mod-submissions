@@ -1,0 +1,122 @@
+{
+  "name": "Request a mod review",
+  "description": "Request review of an exact version of your SWML mod.",
+  "title": "[review request] <mod id> <version>",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Requests and everything you enter here are public. Do not post credentials, private source, security-review reports, or game files. Link your public source repository and exact commit. Submitting a request does not start a build or an AI review. A maintainer selects requests for private review; submission does not approve a mod or guarantee a review. Submit one request per version."
+      }
+    },
+    {
+      "type": "input",
+      "id": "mod_id",
+      "attributes": {
+        "label": "Mod ID",
+        "description": "The lowercase ID from mod.ini."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "version",
+      "attributes": {
+        "label": "Version",
+        "description": "The x.y.z version from mod.ini."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "repository",
+      "attributes": {
+        "label": "Source repository",
+        "description": "The public GitHub source repository: https://github.com/owner/repository."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "source_subdir",
+      "attributes": {
+        "label": "Source directory",
+        "description": "The mod directory inside the repository; leave empty if the mod is at the root."
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "commit",
+      "attributes": {
+        "label": "Exact commit",
+        "description": "The full 40-character commit SHA to review. Branch names and tags are not accepted."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "summary",
+      "attributes": {
+        "label": "What the mod does",
+        "description": "Explain its game changes and any network, file, or external-program access."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "changes",
+      "attributes": {
+        "label": "Changes since the previous version",
+        "description": "For updates, summarize the changes and link the previous request."
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "license",
+      "attributes": {
+        "label": "License",
+        "description": "Identify the license permitting review, compilation and distribution."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "agreement",
+      "attributes": {
+        "label": "Submission agreement",
+        "options": [
+          {
+            "label": "I own this source or have permission to submit it for review, compilation and distribution.",
+            "required": true
+          },
+          {
+            "label": "I understand that submitted source and metadata may be processed by a third-party AI service for security screening, with human approval required.",
+            "required": true
+          },
+          {
+            "label": "I understand that each updated commit needs its own review and approval.",
+            "required": true
+          }
+        ]
+      }
+    }
+  ]
+}
