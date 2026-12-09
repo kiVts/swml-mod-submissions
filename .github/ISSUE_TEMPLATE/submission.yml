@@ -104,15 +104,15 @@
         "label": "Submission agreement",
         "options": [
           {
-            "label": "I own this source or have permission to submit it for review, compilation and distribution.",
+            "label": "I confirm that I own or have the necessary rights to this source code and authorize SWML infrastructure to clone, review, compile, host, and distribute the mod and its compiled binaries.",
             "required": true
           },
           {
-            "label": "I understand that submitted source and metadata may be processed by a third-party AI service for security screening, with human approval required.",
+            "label": "I understand and agree that submitted source and metadata may be processed by a third-party AI service for additional security screening.",
             "required": true
           },
           {
-            "label": "I understand that each updated commit needs its own review and approval.",
+            "label": "I confirm that my mod and its source code comply with the [SWML Mod Publishing Requirements](https://github.com/kiVts/swml-mod-submissions/blob/main/MOD_PUBLISHING_REQUIREMENTS.md).",
             "required": true
           }
         ]
