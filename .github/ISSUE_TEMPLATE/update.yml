@@ -1,0 +1,78 @@
+{
+  "name": "Update a published mod",
+  "description": "Request review of a new version of a mod whose first version was approved.",
+  "title": "[update] <mod id> <version>",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Only the GitHub account that submitted the mod's first version can send its updates; the source is read from the same repository as before. Requests and everything you enter here are public. Do not post credentials, private source, security-review reports, or game files. An update is reviewed against the previous approved version and the changes between them. A clean update goes ahead on its own; anything unusual waits for a maintainer. Submit one request per version."
+      }
+    },
+    {
+      "type": "input",
+      "id": "mod_id",
+      "attributes": {
+        "label": "Mod ID",
+        "description": "The lowercase ID from mod.ini, the same as the approved version."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "version",
+      "attributes": {
+        "label": "Version",
+        "description": "The new x.y.z version from mod.ini; it must be newer than the last approved one."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "commit",
+      "attributes": {
+        "label": "Exact commit",
+        "description": "The full 40-character commit SHA of the new version, on a branch or tag of the mod's repository."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "changes",
+      "attributes": {
+        "label": "What changed in this version",
+        "description": "Describe every change, especially new game, network, file, or external-program access. Unexplained changes stop the automatic review."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "agreement",
+      "attributes": {
+        "label": "Submission agreement",
+        "options": [
+          {
+            "label": "I confirm that I own or have the necessary rights to this source code and authorize SWML infrastructure to clone, review, compile, host, and distribute the mod and its compiled binaries.",
+            "required": true
+          },
+          {
+            "label": "I understand and agree that submitted source and metadata may be processed by a third-party AI service for additional security screening.",
+            "required": true
+          },
+          {
+            "label": "I confirm that my mod and its source code comply with the [SWML Mod Publishing Requirements](https://github.com/kiVts/swml-mod-submissions/blob/main/MOD_PUBLISHING_REQUIREMENTS.md).",
+            "required": true
+          }
+        ]
+      }
+    }
+  ]
+}

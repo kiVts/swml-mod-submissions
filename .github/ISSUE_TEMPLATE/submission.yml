@@ -6,7 +6,7 @@
     {
       "type": "markdown",
       "attributes": {
-        "value": "Requests and everything you enter here are public. Do not post credentials, private source, security-review reports, or game files. Link your public source repository and exact commit. Submitting a request does not start a build or an AI review. A maintainer selects requests for private review; submission does not approve a mod or guarantee a review. Submit one request per version."
+        "value": "Requests and everything you enter here are public. Do not post credentials, private source, security-review reports, or game files. Link your public source repository and exact commit. Submitting a request does not start a build or an AI review. A maintainer selects requests for private review; submission does not approve a mod or guarantee a review. Submit one request per version. For a new version of a mod that was already approved, use \"Update a published mod\" instead."
       }
     },
     {
