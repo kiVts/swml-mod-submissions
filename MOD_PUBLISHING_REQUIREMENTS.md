@@ -1,4 +1,3 @@
-
 # Publishing a mod on SWML
 
 Mods listed in the SWML launcher's Community tab come from public source code that SWML reviews and builds itself.
@@ -6,14 +5,14 @@ This page explains what you should have, be careful with or not have at all.
 
 The review looks for harmful or hidden or undocumented behavior. It does not judge whether the mod works well, but the mod still has to compile.
 
-This submission path is for C++ mods *only*. if you wish to have a mod published here that is not C++, reach out to me directly and we'll sort something out.
+This submission path is for C++ mods *only*. If you wish to have a mod published here that is not C++, reach out to me directly on [Discord](https://discord.gg/bX4RzunsxC) and we'll sort something out.
 
 ## How a submission goes
 
 1. You open a [review request](https://github.com/kiVts/swml-mod-submissions/issues/new/choose) with your repository,
    the exact commit and your mod's ID and version.
 2. A maintainer accepts the request. SWML fetches that commit.
-3. Automatic checks review the source. Your source and its details will be sent to a third-party AI provider with ZDR policy.
+3. Automatic checks review the source, then an AI review reads it. Your source and its details will be sent to a third-party AI provider with ZDR policy.
 4. A maintainer reads the results and approves the source or declines it.
 5. SWML compiles the approved source, checks the package it built, and a maintainer publishes it.
 
@@ -21,8 +20,8 @@ This submission path is for C++ mods *only*. if you wish to have a mod published
 
 - Your source has to be in a public GitHub repository. Submit an exact commit, not a branch or tag.
 - SWML builds every published DLL from that source. A DLL you built yourself is never distributed.
-- The license under which your mod is licensed is your choice, though provided either license itself or author allows SWML infrastructure to be compiled, reviewed, and distributed.
-- 
+- The license under which your mod is licensed is your choice, provided either the license itself or the author allows SWML to compile, review and distribute the mod.
+
 ## What the mod folder holds
 
 | File or folder | |
@@ -44,13 +43,14 @@ A mod can ship a Stormworks data mod, for example a new block with its mesh and 
 
 | Type | Rule |
 |---|---|
-| `.mesh` `.phys` `.anim` `.txtr` `.ogg` `.png` | |
+| `.mesh` `.phys` `.anim` `.txtr` `.ogg` `.png` | checked by the file's contents, not only its name |
 | `.xml` `.lua` `.txt` `.glslv` `.glslf` `.glslh` | UTF-8 text, reviewed like source. The `.glsl` files are shaders. XML can't declare a DTD, entities or processing instructions. |
 | `.bin` | a component mod from the game's `sdk/component_mod_compiler.com`, in `data/components/`. The whole file is read: its definition follows the XML rule and its meshes and sounds are checked by contents. |
+| anything else | not accepted |
 
 The folder needs a `mod.xml`. One file can be up to 16 MB, and all game files together up to 24 MB.
 
-## What makes
+## What fails a mod
 
 A mod is refused if it:
 
@@ -63,12 +63,12 @@ A mod is refused if it:
 - captures or fakes keyboard or mouse input
 - writes, renames or deletes files outside its own folder, or creates file links
 - hides code: invisible characters, code pushed off-screen, encoded blobs, linker tricks
-- prompt injection or attempt to steer or interfere with the review process.
+- contains prompt injection or tries to steer or interfere with the review process
 - unlocks paid content, breaks the Stormworks EULA, or gives an unfair advantage in multiplayer that other players
   didn't agree to
 - does anything else harmful, listed here or not
 
-If a mod was found to be intentionally malicious or have hidden behavior, the author may be prohibited from interacting with SWML platform. If you have legitimate reason to have any of those behaviors (within sensible reason), document it extensively and you'll be fine.
+If a mod was found to be intentionally malicious or have hidden behavior, the author may be prohibited from interacting with SWML platform. If you have legitimate reason to have any of those behaviors (within sensible reason), document it extensively in the "What the mod does" field of your request, and a maintainer can allow that check for that version. Missing files and `mod.ini` problems can't be allowed this way.
 
 ## Sensitive operations
 
