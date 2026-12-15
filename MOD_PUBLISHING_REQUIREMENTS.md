@@ -71,6 +71,11 @@ A mod is refused if it:
   didn't agree to
 - does anything else harmful, listed here or not
 
+Some of these can be fine in a particular mod, for example a mod that needs its own network connection. Say so in the
+"What the mod does" field of your request: what the code does and why. A maintainer can then allow that check for that
+exact version, and the AI review and the build go ahead with it. Missing files and the other layout rules can't be
+allowed this way.
+
 A mod that tries to hide what it does can get its author banned from publishing on SWML.
 
 ## Allowed, but looked at
