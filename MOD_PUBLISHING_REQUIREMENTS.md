@@ -1,37 +1,101 @@
-# SWML Mod Publishing Requirements
+# Publishing a mod on SWML
 
-To have your mod published on the SWML website and launcher, you must meet the following requirements to ensure the trust and safety of the community.
+Mods listed in the SWML launcher's Community tab come from public source code that SWML reviews and builds itself.
+This page says what a mod needs to get there and what keeps it out.
 
-The review process focuses on malicious, unsafe, or concealed behavior rather than the functionality of the mod. A broken mod may still be approved, though it still must compile.
+The review looks for harmful or hidden behaviour. It does not judge whether the mod works well, but the mod has to
+compile.
 
-## Source Code and Distribution
+## How a submission goes
 
-- Your source code must be publicly accessible.
-- All published binaries are compiled by SWML infrastructure. Binaries compiled and submitted by authors will not be distributed.
-- You retain the freedom to choose your source code license, provided it permits distribution through SWML.
-- Closed-source mod support may be introduced in the future.
+1. You open a [review request](https://github.com/kiVts/swml-mod-submissions/issues/new/choose) with your repository,
+   the exact commit and your mod's ID and version.
+2. A maintainer accepts the request. SWML fetches that commit.
+3. Automatic checks run on the source, then an AI review reads it. Your source and its details may be sent to a
+   third-party AI service for this.
+4. A maintainer reads the results and approves the source or declines it.
+5. SWML compiles the approved source, checks the package it built, and a maintainer publishes it.
 
-## Strictly Prohibited Behavior
+Each step posts a comment on your issue. "Automatic checks failed" means the checks below found something: fix it and
+submit a new version. "Declined by a maintainer" means a person decided against this version.
 
-A mod must **never**:
+## Source and license
 
-- Execute external programs, modify or remove files or settings outside of SWML, download or inject external code, or access external networks for any purpose.
-- Contain undocumented behavior, intentionally corrupt data, provide concealed unfair advantages, bypass server rules, or affect players without their consent.
-- Unlock paid content or violate Geometa's EULA.
-- Conceal or obfuscate its behavior or otherwise interfere with the review process.
-- Engage in any other malicious activity, regardless of whether it is explicitly listed above.
+- Your source has to be in a public GitHub repository. Submit an exact commit, not a branch or tag.
+- SWML builds every published DLL from that source. A DLL you built yourself is never distributed.
+- Any license works if it allows SWML to build and distribute the mod.
+- Closed-source mods aren't supported yet.
 
-Violations of these requirements will result in automatic rejection of the submission and, following review, may result in a permanent ban from publishing mods through SWML or from platform as a whole.
+## What the mod folder holds
 
-## Additional Requirements
+| File or folder | |
+|---|---|
+| `mod.ini` | required: id, version, `dll = <id>.dll`, and an honest `multiplayer` and `server` setting |
+| `README.md` | required; the launcher and the website show it to players |
+| `LICENSE` | required (`LICENSE.md` and `LICENSE.txt` work too) |
+| `src/` | required: your C++ source (`.cpp`, `.h`, `.hpp`, `.inc`) |
+| `CHANGELOG.md` | optional; players see your version history when it's there |
+| `settings.default.ini`, `settings.schema.json` | optional |
+| a game data folder | optional; see below |
 
-- Mods categorized as client-side must not access the game's network. Authors must either remove the networking functionality or categorize their mod appropriately.
-- Authors may submit up to 10 update requests per day. This limit is subject to change and exceptions may apply. Updates generally undergo a faster review process than initial submissions.
+Anything else in the repository (build scripts, tools, screenshots, release zips) is ignored. The build never reads it.
 
-## Withdrawal of Approval
+### Game data
 
-If a serious security vulnerability or malicious behavior is discovered after publication, approval may be retroactively withdrawn and affected players notified.
+A mod can ship a Stormworks data mod, for example a new block with its mesh and definition. Name its folder in
+`mod.ini` with `game_data = <folder>`. SWML copies that folder into Stormworks' mods folder while the mod is on.
 
-Withdrawal of approval removes the mod from the SWML website and launcher. Where appropriate, the mod may be reinstated once the issue has been resolved.
+| Type | Rule |
+|---|---|
+| `.mesh` `.phys` `.anim` `.txtr` `.ogg` `.png` | checked by the file's contents, not only its name |
+| `.xml` `.lua` `.txt` | UTF-8 text, reviewed like source. XML can't declare a DTD, entities or processing instructions. |
+| anything else | not accepted |
 
-Authors retain the right to request the removal of their mods from the SWML website and launcher.
+The folder needs a `mod.xml`. One file can be up to 16 MB, and all game files together up to 24 MB.
+
+## What fails a mod
+
+A mod is refused if it:
+
+- starts other programs, loads code at run time or makes memory executable
+- looks up Windows functions by name, except OpenGL functions in `opengl32.dll`
+- uses the network on its own instead of through the SWML SDK, or uses the game's network while set to
+  `multiplayer = local`
+- writes the Windows registry, installs services or startup entries, or asks for admin rights
+- reads passwords, Steam login data, browser data or crypto wallets
+- captures or fakes keyboard or mouse input
+- writes, renames or deletes files outside its own folder, or creates file links
+- hides code: invisible characters, code pushed off-screen, encoded blobs, linker tricks
+- contains text meant to steer the reviewer
+- unlocks paid content, breaks the Stormworks EULA, or gives an unfair advantage in multiplayer that other players
+  didn't agree to
+- does anything else harmful, listed here or not
+
+A mod that tries to hide what it does can get its author banned from publishing on SWML.
+
+## Allowed, but looked at
+
+These don't fail a mod. The reviewer and the maintainer read them closely:
+
+- reading files, opening web links, reading the registry, the clipboard, screen capture
+- keyboard polling, threads, OpenGL function lookups
+- hooks on addresses found while the game runs
+
+Hand-made game addresses (`game_base() + 0x...`) pass with a warning. They stop working when Stormworks updates.
+The SWML SDK's port signatures keep working across updates.
+
+## Updates
+
+Send new versions with the [update form](https://github.com/kiVts/swml-mod-submissions/issues/new/choose), from the
+GitHub account that submitted the mod first. The version has to be higher than the last approved one, and a mod can
+have up to 10 updates a day.
+
+An update whose checks pass and whose AI review finds nothing is approved without waiting for a maintainer. A
+maintainer still publishes every version.
+
+## Removal
+
+SWML can pull a published mod. If it turns out harmful, the launcher switches it off for every player who has it. If
+it's only badly broken, players are told and can remove it. A pulled mod can come back once the problem is fixed.
+
+You can ask for your own mod to be removed at any time.
