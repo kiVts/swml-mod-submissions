@@ -45,7 +45,7 @@ A mod can ship a Stormworks data mod, for example a new block with its mesh and 
 | Type | Rule |
 |---|---|
 | `.mesh` `.phys` `.anim` `.txtr` `.ogg` `.png` | |
-| `.xml` `.lua` `.txt` | UTF-8 text, reviewed like source. XML can't declare a DTD, entities or processing instructions. |
+| `.xml` `.lua` `.txt` `.glslv` `.glslf` `.glslh` | UTF-8 text, reviewed like source. The `.glsl` files are shaders. XML can't declare a DTD, entities or processing instructions. |
 | `.bin` | a component mod from the game's `sdk/component_mod_compiler.com`, in `data/components/`. The whole file is read: its definition follows the XML rule and its meshes and sounds are checked by contents. |
 
 The folder needs a `mod.xml`. One file can be up to 16 MB, and all game files together up to 24 MB.
