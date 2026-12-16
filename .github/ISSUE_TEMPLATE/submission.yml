@@ -91,7 +91,7 @@
       "id": "license",
       "attributes": {
         "label": "License",
-        "description": "Identify the license permitting review, compilation and distribution."
+        "description": "Name your license under which your project is."
       },
       "validations": {
         "required": true
