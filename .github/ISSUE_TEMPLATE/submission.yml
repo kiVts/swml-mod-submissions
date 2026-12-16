@@ -104,7 +104,7 @@
         "label": "Submission agreement",
         "options": [
           {
-            "label": "I confirm that I own or have the necessary rights to this source code and authorize SWML infrastructure to clone, review, compile, host, and distribute the mod and its compiled binaries.",
+            "label": "I confirm that I own or have the necessary rights to the submitted source code and grant SWML non-exclusive, royalty-free and revocable permission to clone, review, compile, host and distribute the mod and its compiled binaries in accordance with the Mod Publishing Requirements.",
             "required": true
           },
           {
