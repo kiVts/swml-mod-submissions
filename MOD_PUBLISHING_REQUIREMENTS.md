@@ -20,7 +20,8 @@ This submission path is for C++ mods *only*. If you wish to have a mod published
 
 - Your source has to be in a public GitHub repository. Submit an exact commit, not a branch or tag.
 - SWML builds every published DLL from that source. A DLL you built yourself is never distributed.
-- The license under which your mod is licensed is your choice, provided either the license itself or the author allows SWML to compile, review and distribute the mod.
+- By submitting your mod, you grant SWML a non-exclusive, royalty-free and revocable permission to review, compile, host and distribute the submitted mod through SWML's platforms.
+- You retain ownership of your work and may revoke this permission at any time by requesting its removal. Revocation does not affect copies already distributed or rights independently granted under your mod's license.
 
 ## What the mod folder holds
 
