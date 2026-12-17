@@ -5,7 +5,7 @@ This page explains what you should have, be careful with or not have at all.
 
 The review looks for harmful or hidden or undocumented behavior. It does not judge whether the mod works well, but the mod still has to compile.
 
-This submission path is for C++ mods *only*. If you wish to have a mod published here that is not C++, reach out to me directly on [Discord](https://discord.gg/bX4RzunsxC) and we'll sort something out.
+This submission path is for C and C++ mods *only*. If you wish to have a mod published here that is not C++, reach out to me directly on [Discord](https://discord.gg/bX4RzunsxC) and we'll sort something out.
 
 ## How a submission goes
 
@@ -30,10 +30,11 @@ This submission path is for C++ mods *only*. If you wish to have a mod published
 | `mod.ini` | required: id, version, `dll = <id>.dll`, and an honest `multiplayer` and `server` setting |
 | `README.md` | required; the launcher and the website show it to players |
 | `LICENSE` | required (`LICENSE.md` and `LICENSE.txt` work too) |
-| `src/` | required: your C++ source (`.cpp`, `.h`, `.hpp`, `.inc`) |
+| `src/` | required: your C or C++ source (`.c`, `.cpp`, `.h`, `.hpp`, `.inc`). A third-party library goes in `src/third_party/<name>/` with its license file. |
 | `CHANGELOG.md` | optional; players see your version history when it's there |
 | `settings.default.ini`, `settings.schema.json` | optional |
 | a game data folder | optional; see below |
+| an assets folder | optional: files the DLL reads while it runs (`assets = <folder>` in `mod.ini`): text, scripts, images, sounds, fonts and game formats, up to 16 MB a file and 64 MB in all |
 
 Anything else in the repository (build scripts, tools, screenshots, release zips) is ignored. The build never reads it.
 
@@ -49,13 +50,15 @@ A mod can ship a Stormworks data mod, for example a new block with its mesh and 
 | `.bin` | a component mod from the game's `sdk/component_mod_compiler.com`, in `data/components/`. The whole file is read: its definition follows the XML rule and its meshes and sounds are checked by contents. |
 | anything else | not accepted |
 
-The folder needs a `mod.xml`. One file can be up to 16 MB, and all game files together up to 24 MB.
+The folder needs a `mod.xml`. One file can be up to 32 MB, and all game files together up to 64 MB.
 
 ## What fails a mod
 
 A mod is refused if it:
 
-- starts other programs, loads code at run time or makes memory executable
+- starts other programs, loads code at run time or makes memory executable (an embedded script interpreter such as
+  Lua or QuickJS is fine when every script it runs is a readable file in the repository)
+- runs precompiled script bytecode instead of readable scripts
 - looks up Windows functions by name, except OpenGL functions in `opengl32.dll`
 - uses the network on its own instead of through the SWML SDK, or uses the game's network while set to
   `multiplayer = local`
@@ -76,7 +79,8 @@ If a mod was found to be intentionally malicious or have hidden behavior, the au
 While those won't outright stop the review, these are still sensitive and will be scrutinized. 
 
 - reading files, opening web links, reading the registry, the clipboard, screen capture
-- keyboard polling, threads, OpenGL function lookups
+- keyboard polling, threads, OpenGL function lookups, subclassing the game window
+- embedded script interpreters, functions the DLL exports, third-party libraries in `src/third_party/`
 - hooks on addresses found while the game runs
 
 Hand-made addresses that are hardcoded to the current version (`game_base() + 0x...`) will cause the reviewer to issue a warning, but otherwise are allowed. They stop working when Stormworks updates, and the SWML SDK port signatures allow features to be more resilient to updates.
