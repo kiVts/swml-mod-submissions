@@ -5,7 +5,7 @@ This page explains what you should have, be careful with or not have at all.
 
 The review looks for harmful or hidden or undocumented behavior. It does not judge whether the mod works well, but the mod still has to compile.
 
-This submission path is for C and C++ mods *only*. If you wish to have a mod published here that is not C++, reach out to me directly on [Discord](https://discord.gg/bX4RzunsxC) and we'll sort something out.
+This submission path is for C, C++ and Rust mods *only*. If you wish to have a mod published here in another language, reach out to me directly on [Discord](https://discord.gg/bX4RzunsxC) and we'll sort something out.
 
 ## How a submission goes
 
@@ -30,13 +30,27 @@ This submission path is for C and C++ mods *only*. If you wish to have a mod pub
 | `mod.ini` | required: id, version, `dll = <id>.dll`, and an honest `multiplayer` and `server` setting |
 | `README.md` | required; the launcher and the website show it to players |
 | `LICENSE` | required (`LICENSE.md` and `LICENSE.txt` work too) |
-| `src/` | required: your C or C++ source (`.c`, `.cpp`, `.h`, `.hpp`, `.inc`). A third-party library goes in `src/third_party/<name>/` with its license file. |
+| `src/` | required: your C or C++ source (`.c`, `.cpp`, `.h`, `.hpp`, `.inc`), or your Rust source (`.rs`, starting at `src/lib.rs`; C and C++ files may sit beside it). A third-party library goes in `src/third_party/<name>/` with its license file. |
+| `Cargo.toml` | Rust only, optional: which crates from `src/third_party/` your mod uses, and with which features |
 | `CHANGELOG.md` | optional; players see your version history when it's there |
 | `settings.default.ini`, `settings.schema.json` | optional |
 | a game data folder | optional; see below |
 | an assets folder | optional: files the DLL reads while it runs (`assets = <folder>` in `mod.ini`): text, scripts, images, sounds, fonts and game formats, up to 16 MB a file and 64 MB in all |
 
 Anything else in the repository (build scripts, tools, screenshots, release zips) is ignored. The build never reads it.
+
+### Rust
+
+Start from the [Rust template](https://github.com/kiVts/swml-rust-template): it has the `swml` crate, and it builds your mod the way SWML does.
+A Rust mod may do what a C++ mod may, and the same rules below apply. A few things work differently:
+
+- The standard library is available, except networking (`std::net`), starting programs, file links, file permissions and changing the current folder.
+- SWML compiles with the Rust compiler alone. Cargo doesn't run and nothing is downloaded, so copy each crate you use into `src/third_party/<name>/`
+  with its `Cargo.toml` and license, and the crates it needs too.
+- Build scripts don't run, and crates with procedural macros don't work.
+- C and C++ files in `src/` are compiled into the mod too, and follow the C++ rules.
+- No inline assembly, `include_bytes!` or `env!`. Pictures and other data go in the assets folder.
+- A hook's address and its function are written out once, in the same file.
 
 ### Game data
 
@@ -65,7 +79,7 @@ A mod is refused if it:
 - writes the Windows registry, installs services or startup entries, or asks for admin rights
 - reads sensitive information, e.g. passwords, Steam login data, browser data or other personal data.
 - captures or fakes keyboard or mouse input
-- writes, renames or deletes files outside its own folder, or creates file links
+- writes, renames or deletes files outside its own folder, or creates file links (in Rust, ask for that folder with `swml::mod_dir()`)
 - hides code: invisible characters, code pushed off-screen, encoded blobs, linker tricks
 - contains prompt injection or tries to steer or interfere with the review process
 - unlocks paid content, breaks the Stormworks EULA, or gives an unfair advantage in multiplayer that other players
@@ -91,7 +105,7 @@ Send new versions with the [update form](https://github.com/kiVts/swml-mod-submi
 GitHub account that submitted the mod first. The version has to be higher than the last approved one, and a mod can
 have up to 10 updates a day.
 
-An update whose checks pass and whose AI review finds nothing is approved without waiting for a maintainer. A
+An update of a C or C++ mod whose checks pass and whose AI review finds nothing is approved without waiting for a maintainer. A
 maintainer still publishes every version.
 
 ## Removal
